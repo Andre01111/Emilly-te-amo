@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Para Emilly</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(180deg,#17386f,#0d2145);color:white;text-align:center;overflow-x:hidden}
+.container{max-width:760px;margin:0 auto;padding:32px 20px 48px}
+.player{background:rgba(255,255,255,.12);border-radius:18px;padding:12px;margin-bottom:22px}
+img{width:min(320px,85vw);border-radius:18px;margin:18px 0;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+h1{margin:8px 0 4px;font-size:34px}
+#contador{font-size:18px;margin-bottom:22px}
+p{line-height:1.6;font-size:17px;max-width:650px;margin:0 auto}
+.heart{position:fixed;bottom:-20px;font-size:16px;animation:subir 8s linear infinite;opacity:.7}
+@keyframes subir{from{transform:translateY(0);opacity:0}20%{opacity:.7}to{transform:translateY(-110vh);opacity:0}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="player">
+<p>Aliança</p>
+<audio controls autoplay loop>
+<source src="musica.mp3" type="audio/mpeg" />
+</audio>
+</div>
+<h1>❤️ Eu te amo há:</h1>
+<div id="contador"></div>
+<img src="foto.jpg" alt="Foto" />
+<p>Oi meu bem, eu estou meio nervoso escrevendo isso kkkkk. Mas enfim. Emilly, cada dia que passa, desde o dia 21/03 eu estou te amando mais e mais. Eu realmente sinto que podemos dar certo e ainda se amar muito. Acho que nós temos uma história linda e que podemos escrever muito mais juntos. Então, finalmente estou te pedindo como você sempre tanto quis, e eu quero. Emilly, quer namorar comigo?</p>
+</div>
+<script>
+const inicio = new Date("2024-03-21T00:00:00");
+function atualizarContador(){
+const agora = new Date();
+const diff = agora - inicio;
+const dias = Math.floor(diff/(1000*60*60*24));
+const horas = Math.floor((diff/(1000*60*60))%24);
+const minutos = Math.floor((diff/(1000*60))%60);
+const segundos = Math.floor((diff/1000)%60);
+document.getElementById("contador").textContent = `${dias} dias, ${horas} horas, ${minutos} minutos e ${segundos} segundos`;
+}
+setInterval(atualizarContador,1000);
+atualizarContador();
+function criarCoracao(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.textContent="💜";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=5+Math.random()*5+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),9000);
+}
+setInterval(criarCoracao,800);
+</script>
+</body>
+</html>
